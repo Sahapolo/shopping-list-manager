@@ -133,7 +133,7 @@ function toMarkdown(items, title = DEFAULT_TITLE) {
     if (!group.length) continue;
     out.push(`## ${clean(c.name)}`, '');
     for (const i of group) out.push(`- [${i.done ? 'x' : ' '}] ${no.get(i.id)}. ${clean(i.name)} — ${i.qty} ${clean(i.unit)}`.trimEnd()
-      + (hasPrice(i) ? ` — หน่วยละ ${num(i.price)} บาท รวม ${baht(satang(i))} บาท` : ''));
+      + (hasPrice(i) ? ` — หน่วยละ ${num(i.price)} บาท รวม ${baht(satang(i))} บาท` : '') + (i.done && i.by ? ` — ซื้อโดย ${clean(i.by)}` : ''));
     out.push('');
   }
   return out.join('\n');

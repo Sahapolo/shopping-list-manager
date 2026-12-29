@@ -17,9 +17,9 @@ function loadMeta() {
   return { title: !m?.title || m.title === 'ซื้อของปีใหม่' ? DEFAULT_TITLE : m.title,   // ชื่อเริ่มต้นเดิมให้เปลี่ยนตาม
     cats, learned: m?.learned && typeof m.learned === 'object' ? m.learned : {} };
 }
-function saveMeta() {
+function saveMeta(quiet) {   // quiet: บันทึกของที่เพิ่งรับมา ไม่ต้องส่งกลับ
   meta.cats = CATEGORIES;
-  try { localStorage.setItem(META, JSON.stringify(meta)); return true; }
+  try { localStorage.setItem(META, JSON.stringify(meta)); if (!quiet) changedHere(); return true; }
   catch { toast('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์เต็มหรือถูกปิดไว้'); return false; }
 }
 function load() {
@@ -29,12 +29,26 @@ function load() {
   } catch {}
   return seedItems();
 }
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(items)); return true; }
+function save(quiet) {
+  try { localStorage.setItem(KEY, JSON.stringify(items)); if (!quiet) changedHere(); return true; }
   catch { toast('บันทึกไม่ได้ พื้นที่ในเบราว์เซอร์เต็มหรือถูกปิดไว้'); return false; }
 }
 const commit = () => { const ok = save(); render(); return ok; };
 const clone = () => JSON.parse(JSON.stringify(items));
+// เลิกทำเฉพาะสิ่งที่ตัวเองเปลี่ยน ไม่ย้อนของที่คนอื่นแก้ระหว่างนั้น (เรียกหลังเปลี่ยนเสร็จ)
+function undoer(before) {
+  const after = clone(), same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  return () => {
+    const old = new Map(before.map(i => [i.id, i])), mid = new Map(after.map(i => [i.id, i]));
+    items = items.filter(i => old.has(i.id) || !mid.has(i.id));
+    for (const i of items) {
+      const a = old.get(i.id), b = mid.get(i.id);
+      if (a && b) for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) if (!same(a[f], b[f]) && same(i[f], b[f])) { if (a[f] === undefined) delete i[f]; else i[f] = a[f]; }
+    }
+    before.forEach((i, n) => { if (!mid.has(i.id) && !items.some(x => x.id === i.id)) items.splice(Math.min(n, items.length), 0, i); });
+    commit();
+  };
+}
 
 function thumbHTML(i) {
   const inner = i.img ? `<img src="${esc(i.img)}" alt="" loading="lazy">` : esc((i.name.match(/[ก-ฮA-Za-z0-9]/) || ['?'])[0]);
@@ -44,7 +58,7 @@ function row(i, no) {
   const n = esc(i.name), unit = esc(i.unit);
   const price = hasPrice(i) ? `<span class="pr">${baht(satang(i))} บาท${i.qty === 1 ? '' : ` <small>(${num(i.price)} × ${num(i.qty)})</small>`}</span>` : '';
   return `<li class="${i.done ? 'done' : ''}" data-id="${esc(i.id)}">
-    <button class="tick" data-act="tick" role="checkbox" aria-checked="${i.done}" aria-label="${no}. ${n}${hasPrice(i) ? ` ${baht(satang(i))} บาท` : ''}"><span class="box">${svg(I.check)}</span>${thumbHTML(i)}<span class="nm"><i>${no}.</i><u>${n}</u>${price}</span></button>
+    <button class="tick" data-act="tick" role="checkbox" aria-checked="${i.done}" aria-label="${no}. ${n}${hasPrice(i) ? ` ${baht(satang(i))} บาท` : ''}"><span class="box">${svg(I.check)}</span>${thumbHTML(i)}<span class="nm"><i>${no}.</i><u>${n}</u>${price}${i.done && i.by ? `<span class="who">${esc(i.by)} ซื้อแล้ว</span>` : ''}</span></button>
     <div class="qty"><button data-act="dec" aria-label="ลดจำนวน ${n}"${i.qty <= 1 ? ' disabled' : ''}>${svg(I.minus)}</button><b>${i.qty} ${unit}</b><button data-act="inc" aria-label="เพิ่มจำนวน ${n}">${svg(I.plus)}</button></div>
     <button class="icon edit" data-act="edit" aria-label="แก้ไข ${n}">${svg(I.edit)}</button></li>`;
 }
@@ -77,7 +91,7 @@ $('list').addEventListener('click', e => {
   if (!b) return;
   const i = items.find(x => x.id === b.closest('li').dataset.id), act = b.dataset.act;
   if (act === 'edit') return openEditor(i);
-  if (act === 'tick') i.done = !i.done;
+  if (act === 'tick') setDone(i, !i.done);
   if (act === 'inc') i.qty = +(i.qty + 1).toFixed(2);
   if (act === 'dec' && i.qty > 1) i.qty = Math.max(1, +(i.qty - 1).toFixed(2));
   commit();
@@ -156,8 +170,11 @@ function openEditor(i, photo) {
   drawDraft();
   $('editor').showModal();
   if (!i && !photo) $('fName').focus();
+  orig = i ? formValues() : null;
   if (i && !i.img) lookup(0);
 }
+let orig = null;
+const formValues = () => ({ name: $('fName').value.trim(), qty: +(+$('fQty').value).toFixed(2) || 1, price: readPrice(), unit: $('fUnit').value.trim(), cat: $('fCat').value, img: draft.img, credit: draft.credit, auto: !!draft.auto });
 function drawDraft() {
   $('fThumb').innerHTML = draft.img ? `<img src="${esc(draft.img)}" alt="รูปที่เลือก">` : svg('M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4');
   const c = draft.credit;
@@ -200,12 +217,12 @@ function drawDup() {
   b.type = 'button'; b.textContent = `เพิ่มจำนวนในรายการเดิมเป็น ${qty} ${old.unit}`;
   b.onclick = () => {
     const before = clone(), now = items.find(x => x.id === old.id), wasDone = now.done, price = readPrice();
-    now.qty = qty; now.done = false;   // ซื้อเพิ่ม จึงกลับมาอยู่ในของที่ต้องซื้อ
+    now.qty = qty; setDone(now, false);   // ซื้อเพิ่ม จึงกลับมาอยู่ในของที่ต้องซื้อ
     if (!hasPrice(now) && price !== undefined) now.price = price;
     $('q').value = '';
     if (!commit()) { items = before; render(); return; }
     $('editor').close(); show(now.id);
-    toast(`${now.name} เป็น ${qty} ${now.unit} แล้ว${wasDone ? ' และย้ายกลับไปที่ยังไม่ซื้อ' : ''}`, () => { items = before; commit(); });
+    toast(`${now.name} เป็น ${qty} ${now.unit} แล้ว${wasDone ? ' และย้ายกลับไปที่ยังไม่ซื้อ' : ''}`, undoer(before));
   };
   box.append(b);
 }
@@ -311,8 +328,11 @@ $('form').onsubmit = e => {
   if (!name) { $('fName').value = ''; $('fName').reportValidity(); return; }
   const before = clone(), twin = findSimilar(name, items, editing).same[0];
   let i = items.find(x => x.id === editing);
-  if (!i) { i = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), done: false }; items.push(i); }
-  Object.assign(i, { name, qty: +(+$('fQty').value).toFixed(2) || 1, price: readPrice(), unit: $('fUnit').value.trim(), cat: $('fCat').value, img: draft.img, credit: draft.credit, auto: !!draft.auto });
+  const v = formValues();
+  // แก้ไข: เขียนเฉพาะช่องที่เปลี่ยน จะได้ไม่ทับที่คนอื่นแก้ระหว่างเปิดหน้านี้ค้างไว้
+  if (i) { for (const f in v) if (JSON.stringify(v[f]) === JSON.stringify(orig?.[f])) delete v[f]; }
+  else { i = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), done: false }; items.push(i); }
+  Object.assign(i, v);
   // กดบันทึกก่อนรูปมา หรือรูปอัตโนมัติเป็นของชื่อเก่า: ให้หาต่อหลังบันทึก
   if (!draft.picked && (!i.img || (draft.auto && draft.forName !== name))) { i.img = ''; delete i.credit; i.pending = true; }
   else delete i.pending;
@@ -326,13 +346,16 @@ $('form').onsubmit = e => {
   if (!commit()) { items = before; render(); return; }
   $('editor').close();
   if (!editing) show(i.id);
-  if (twin && !editing) toast(`เพิ่มแล้ว แต่ “${name}” ซ้ำกับลำดับ ${numbers(items).get(twin.id)}`, () => { items = before; commit(); });
+  if (twin && !editing) toast(`เพิ่มแล้ว แต่ “${name}” ซ้ำกับลำดับ ${numbers(items).get(twin.id)}`, undoer(before));
   if (i.pending) autoImage(i.id);
 };
 $('delBtn').onclick = () => {
-  const at = items.findIndex(x => x.id === editing), [gone] = items.splice(at, 1);
-  commit(); $('editor').close();
-  toast(`ลบ “${gone.name}” แล้ว`, () => { items.splice(at, 0, gone); commit(); });
+  const before = clone(), at = items.findIndex(x => x.id === editing);
+  $('editor').close();
+  if (at < 0) return toast('รายการนี้ถูกลบไปแล้ว');
+  const [gone] = items.splice(at, 1);
+  commit();
+  toast(`ลบ “${gone.name}” แล้ว`, undoer(before));
 };
 $('addBtn').onclick = () => openEditor();
 
@@ -356,16 +379,17 @@ function drawCats() {
     <button type="button" data-c="up" aria-label="เลื่อน ${esc(c.name)} ขึ้น"${n ? '' : ' disabled'}>${svg('M12 19V5M6 11l6-6 6 6')}</button><button type="button" data-c="down" aria-label="เลื่อน ${esc(c.name)} ลง"${n < CATEGORIES.length - 1 ? '' : ' disabled'}>${svg('M12 5v14M6 13l6 6 6-6')}</button>
     <button type="button" data-c="del" aria-label="ลบหมวด ${esc(c.name)}"${c.id === 'other' ? ' disabled' : ''}>${svg('M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13')}</button></div>`).join('');
 }
-function catMsg(text, buttons = []) {
-  $('cMsg').hidden = !text; $('cMsg').textContent = text;
-  if (!buttons.length) { if (text) $('cMsg').scrollIntoView({ block: 'nearest' }); return; }
+const catMsg = (text, buttons) => msgTo('cMsg', text, buttons);
+function msgTo(id, text, buttons = []) {
+  $(id).hidden = !text; $(id).textContent = text;
+  if (!buttons.length) { if (text) $(id).scrollIntoView({ block: 'nearest' }); return; }
   const row = document.createElement('div');
   for (const [label, fn, red] of buttons) {
     const b = document.createElement('button');
     b.type = 'button'; b.textContent = label; if (red) b.className = 'red'; b.onclick = fn; row.append(b);
   }
-  $('cMsg').append(row);
-  $('cMsg').scrollIntoView({ block: 'nearest' });
+  $(id).append(row);
+  $(id).scrollIntoView({ block: 'nearest' });
 }
 const takenBy = (name, id) => CATEGORIES.find(c => c.id !== id && plain(c.name) === plain(name) && c.name.replace(/\s/g, '') !== '' && (plain(name) || c.name === name));
 function openCats() { $('menu').close(); catMsg(''); $('cNew').value = ''; drawCats(); $('cats').showModal(); }
@@ -443,12 +467,9 @@ function replaceAll(next, msg, cats) {
   const before = clone(), oldCats = CATEGORIES;
   if (cats) { CATEGORIES = cats; saveMeta(); }
   items = next; commit(); $('menu').close();
-  toast(msg, () => { if (cats) { CATEGORIES = oldCats; saveMeta(); } items = before; commit(); });
+  const undo = undoer(before);
+  toast(msg, () => { if (cats) { CATEGORIES = oldCats; saveMeta(); } undo(); });
 }
-$('mUntick').onclick = () => replaceAll(clone().map(i => ({ ...i, done: false })), 'ยกเลิกติ๊กทั้งหมดแล้ว');
+$('mUntick').onclick = () => replaceAll(clone().map(i => ({ ...i, done: false, by: '' })), 'ยกเลิกติ๊กทั้งหมดแล้ว');
 $('mReset').onclick = () => replaceAll(seedItems(), 'กลับไปใช้รายการและหมวดเริ่มต้นแล้ว', DEFAULT_CATEGORIES.map(c => ({ ...c })));
-addEventListener('storage', e => { if (e.key === KEY || e.key === META) { meta = loadMeta(); items = load(); drawCatOptions(); render(); } });
-
-render();
-retryPending();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+addEventListener('storage', e => { if ([KEY, META, SYNC].includes(e.key)) { shared = readJSON(SYNC); drawSync(); meta = loadMeta(); items = load(); drawCatOptions(); render(); } });

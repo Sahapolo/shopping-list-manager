@@ -80,11 +80,20 @@ footer p{margin:0;font-variant-numeric:tabular-nums}
 .cat button{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;color:var(--green);border-radius:12px}
 .cat button:disabled{opacity:.3}
 .cat [data-c=del]{color:var(--red)}
-#cMsg{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#fff1c7;overflow-wrap:anywhere}
-#cMsg div{display:flex;gap:8px;margin-top:8px}
-#cMsg button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:#fff;border:1.5px solid currentColor;color:var(--green)}
-#cMsg button.red{color:var(--red)}
+.msg{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:#fff1c7;overflow-wrap:anywhere}
+.msg div{display:flex;gap:8px;margin-top:8px}
+.msg button{min-height:44px;padding:0 16px;border-radius:12px;font-weight:600;background:#fff;border:1.5px solid currentColor;color:var(--green)}
+.msg button.red{color:var(--red)}
 #cAdd{height:48px;padding:0 16px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;white-space:nowrap}
+.who{display:table;margin-top:2px;padding:1px 10px;border-radius:99px;background:#fff1c7;color:#5c4300;font-size:.8125rem;font-weight:600;overflow-wrap:anywhere}
+#syncBtn{min-height:44px;margin:-8px 0 -8px;padding:0;font-size:.8125rem;font-weight:600;color:#fff;display:inline-flex;align-items:center;gap:6px}
+#syncBtn::before{content:"";width:8px;height:8px;border-radius:50%;background:#8ff0b8}
+#syncBtn.wait::before{background:var(--gold)}
+#syncBtn.off::before,#syncBtn.dead::before{background:#ff9b8f}
+#syncBtn[hidden]{display:none}
+#shText{margin:0 0 14px}
+#share .msg{margin-top:12px}
+#shSend{margin:12px 0 4px;background:var(--gold);color:#2b2000}
 #fLine{margin:-8px 0 14px}
 @media(max-height:480px){header{position:static}#sMore{display:none}}
 #bar>*{flex:1;display:flex;gap:8px;align-items:center;justify-content:center;font-weight:600;font-size:1.0625rem;min-height:50px;padding:0 12px;border-radius:16px;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

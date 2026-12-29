@@ -14,7 +14,7 @@
 <body>
 <header>
   <div class="bar">
-    <div><h1><button id="titleBtn" aria-label="แก้ไขชื่อโปรเจกต์"><span id="title">จัดการรายการซื้อของ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button></h1><p class="count" aria-live="polite">ซื้อแล้ว <strong id="doneN">0</strong> <span id="totalN"></span></p></div>
+    <div><h1><button id="titleBtn" aria-label="แก้ไขชื่อโปรเจกต์"><span id="title">จัดการรายการซื้อของ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button></h1><p class="count" aria-live="polite">ซื้อแล้ว <strong id="doneN">0</strong> <span id="totalN"></span></p><button id="syncBtn" hidden></button></div>
     <button class="icon" id="menuBtn" aria-label="เมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้าในรายการ" autocomplete="off" maxlength="80"><button class="icon" id="qx" aria-label="ล้างคำค้น" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -74,6 +74,7 @@
 
 <dialog id="menu" aria-labelledby="mTitle">
   <div class="dhead"><h2 id="mTitle">เมนู</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="mi" id="mShare">ชวนคนมาช่วยซื้อ</button>
   <button class="mi" id="mTitleEdit">แก้ไขชื่อโปรเจกต์</button>
   <button class="mi" id="mCats">จัดการหมวดหมู่</button>
   <button class="mi" id="mCopy">คัดลอกรายการเป็น Markdown</button>
@@ -81,7 +82,7 @@
   <button class="mi" id="mUntick">ยกเลิกติ๊กทั้งหมด</button>
   <button class="mi" id="mReset">กลับไปใช้รายการเริ่มต้น</button>
   <a class="mi" href="credits.html">เครดิตรูปภาพ</a>
-  <p class="hint">รายการและการติ๊กเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น เมื่อเพิ่มสินค้า ชื่อสินค้าจะถูกส่งไปแปลและค้นรูปที่ MyMemory, Openverse และ Wikimedia ส่วนรูปที่ถ่ายจะถูกส่งไปอ่านชื่อที่เซิร์ฟเวอร์ของเว็บนี้บน Vercel โดยไม่บันทึกรูปไว้</p>
+  <p class="hint">รายการเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้ ถ้าใช้รายการร่วม สินค้า รูป และชื่อคนซื้อจะเก็บในฐานข้อมูลของเว็บนี้ด้วย เมื่อเพิ่มสินค้า ชื่อสินค้าจะถูกส่งไปแปลและค้นรูปที่ MyMemory, Openverse และ Wikimedia ส่วนรูปที่ถ่ายจะถูกส่งไปอ่านชื่อที่เซิร์ฟเวอร์ของเว็บนี้บน Vercel โดยไม่บันทึกรูปไว้</p>
 </dialog>
 
 <dialog id="titleDlg" aria-labelledby="tTitle">
@@ -96,13 +97,29 @@
   <div class="dhead"><h2 id="cTitle">จัดการหมวดหมู่</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <p class="hint">แตะชื่อเพื่อแก้ไข ลูกศรใช้เลื่อนลำดับหมวด</p>
   <div id="cList"></div>
-  <div id="cMsg" role="status" hidden></div>
+  <div id="cMsg" class="msg" role="status" hidden></div>
   <form id="cForm" class="srow"><input id="cNew" aria-label="ชื่อหมวดใหม่" placeholder="ชื่อหมวดใหม่" maxlength="40" autocomplete="off" enterkeyhint="done"><button id="cAdd">เพิ่มหมวด</button></form>
+</dialog>
+
+<dialog id="share" aria-labelledby="shTitle">
+  <form id="shForm">
+    <div class="dhead"><h2 id="shTitle">ชวนคนมาช่วยซื้อ</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p id="shText"></p>
+    <label>ชื่อของคุณ<input id="shName" required maxlength="20" autocomplete="nickname" enterkeyhint="done" placeholder="เช่น พี่ น้อง แม่"></label>
+    <button class="primary" id="shGo">สร้างลิงก์ชวน</button>
+  </form>
+  <div id="shMsg" class="msg" role="status" hidden></div>
+  <div id="shOn" hidden>
+    <div id="shLive"><button class="primary" id="shSend">ส่งลิงก์ชวน</button><button class="mi" id="shCopy">คัดลอกลิงก์ชวน</button><button class="mi" id="shNew">สร้างลิงก์ใหม่ (เมื่อลิงก์หลุด)</button></div>
+    <button class="mi" id="shLeave">ออกจากรายการร่วม</button>
+  </div>
 </dialog>
 
 <script src="names.js"></script>
 <script src="data.js"></script>
 <script src="images.js"></script>
+<script src="sync-core.js"></script>
 <script src="app.js"></script>
+<script src="sync.js"></script>
 </body>
 </html>

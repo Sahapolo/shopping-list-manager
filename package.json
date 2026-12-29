@@ -7,6 +7,7 @@
   },
   "dependencies": {
     "onnxruntime-node": "^1.31.1",
+    "pg": "^8.23.1",
     "sharp": "^0.35.6"
   },
   "scripts": {
