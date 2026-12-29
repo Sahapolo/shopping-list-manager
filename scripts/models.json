@@ -1,0 +1,30 @@
+[
+  {
+    "as": "siglip.onnx",
+    "url": "https://huggingface.co/onnx-community/siglip2-base-patch16-224-ONNX/resolve/dedd1e35000301332db9d8d769b3c0f9d5af72ad/onnx/vision_model_q4.onnx",
+    "size": 63267466,
+    "sha256": "03e61be280fb24114facd87a1e1e6b2b654aad49845686da2f930c72740914aa",
+    "license": "apache-2.0"
+  },
+  {
+    "as": "det.onnx",
+    "url": "https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_det_onnx/resolve/e6f4fa85f00e168c862bc462aebca69eef9b3d3d/inference.onnx",
+    "size": 4826518,
+    "sha256": "a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d",
+    "license": "apache-2.0"
+  },
+  {
+    "as": "rec.onnx",
+    "url": "https://huggingface.co/PaddlePaddle/th_PP-OCRv5_mobile_rec_onnx/resolve/1d4adbbafb1034a2fd6618498575b81ea7b69f69/inference.onnx",
+    "size": 7891015,
+    "sha256": "27618be66018f8598ac0a526a593f9f1cebf794e7eded93428e8fb016e537f5f",
+    "license": "apache-2.0"
+  },
+  {
+    "as": "rec.yml",
+    "url": "https://huggingface.co/PaddlePaddle/th_PP-OCRv5_mobile_rec_onnx/resolve/1d4adbbafb1034a2fd6618498575b81ea7b69f69/inference.yml",
+    "size": 4667,
+    "sha256": "f6ba7fefc38ca1ff398ddafa75d67d16e0b3757c4e6c833adffee98a981766c9",
+    "license": "apache-2.0"
+  }
+]

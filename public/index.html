@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>จัดการรายการซื้อของ</title>
+<meta name="description" content="เช็กลิสต์ซื้อของ ถ่ายรูปแล้วใส่ชื่อให้ จัดหมวด และรวมราคา">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b6b45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div><h1><button id="titleBtn" aria-label="แก้ไขชื่อโปรเจกต์"><span id="title">จัดการรายการซื้อของ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></button></h1><p class="count" aria-live="polite">ซื้อแล้ว <strong id="doneN">0</strong> <span id="totalN"></span></p></div>
+    <button class="icon" id="menuBtn" aria-label="เมนู"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20"/></svg><input id="q" type="text" inputmode="search" enterkeyhint="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้าในรายการ" autocomplete="off" maxlength="80"><button class="icon" id="qx" aria-label="ล้างคำค้น" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="track"><div id="fill"></div></div>
+</header>
+
+<main id="list"></main>
+
+<footer>
+<div id="sum" role="group" aria-label="ยอดรวม">
+  <div><p id="sCount"></p><p id="sMore"></p></div>
+  <p id="sAll"></p>
+</div>
+<div id="bar">
+  <label id="camBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.5-2.5h5L16 8h4v11H4zM12 16.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/></svg>ถ่ายรูป<input id="camFile" type="file" accept="image/*" capture="environment" aria-label="ถ่ายรูปเพื่อเพิ่มสินค้า"></label>
+  <button id="addBtn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>เพิ่มรายการ</button>
+</div>
+</footer>
+<div id="toast" role="status" hidden><span></span><button>เลิกทำ</button></div>
+
+<dialog id="editor" aria-labelledby="edTitle">
+  <form id="form">
+    <div class="dhead"><h2 id="edTitle"></h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label>ชื่อสินค้า<input id="fName" required maxlength="80" autocomplete="off" enterkeyhint="done"></label>
+    <div id="dup" role="status" hidden></div>
+    <div id="read" hidden><p class="hint" id="rMsg" role="status"></p><div id="chips"></div></div>
+    <div class="two">
+      <label>จำนวน<input id="fQty" type="number" inputmode="decimal" min="0.01" max="9999" step="any" required></label>
+      <label>หน่วย<input id="fUnit" maxlength="20" list="units" autocomplete="off"></label>
+    </div>
+    <datalist id="units"><option>กก.<option>ขีด<option>แพ็ก<option>ถุง<option>ขวด<option>กล่อง<option>กำ<option>หัว<option>ชิ้น</datalist>
+    <label>ราคาต่อหน่วย (บาท) <span class="opt">ไม่ใส่ก็ได้</span><input id="fPrice" type="number" inputmode="decimal" min="0" max="9999999" step="any" autocomplete="off"></label>
+    <p class="hint" id="fLine" hidden></p>
+    <div class="lab"><label for="fCat">หมวด</label><button type="button" id="catBtn">จัดการหมวด</button></div>
+    <select id="fCat"></select>
+    <p class="hint" id="cHint" role="status"></p>
+    <fieldset>
+      <legend>รูปภาพ</legend>
+      <div class="photo">
+        <div class="thumb" id="fThumb"></div>
+        <div class="pbtns">
+          <button type="button" id="findBtn">เลือกรูปอื่น</button>
+          <label class="btn">ถ่ายหรืออัปโหลด<input id="fFile" type="file" accept="image/*"></label>
+        </div>
+      </div>
+      <p class="hint" id="fHint"></p>
+      <div id="picker" hidden>
+        <div class="srow"><input id="pq" aria-label="คำค้นรูป" autocomplete="off" enterkeyhint="search"><button type="button" id="pgo">ค้นหา</button></div>
+        <p class="hint" id="pmsg" role="status"></p>
+        <div id="grid"></div>
+      </div>
+    </fieldset>
+    <button class="primary">บันทึก</button>
+    <button type="button" class="danger" id="delBtn">ลบรายการนี้</button>
+  </form>
+</dialog>
+
+<dialog id="menu" aria-labelledby="mTitle">
+  <div class="dhead"><h2 id="mTitle">เมนู</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <button class="mi" id="mTitleEdit">แก้ไขชื่อโปรเจกต์</button>
+  <button class="mi" id="mCats">จัดการหมวดหมู่</button>
+  <button class="mi" id="mCopy">คัดลอกรายการเป็น Markdown</button>
+  <button class="mi" id="mDown">ดาวน์โหลดไฟล์ .md</button>
+  <button class="mi" id="mUntick">ยกเลิกติ๊กทั้งหมด</button>
+  <button class="mi" id="mReset">กลับไปใช้รายการเริ่มต้น</button>
+  <a class="mi" href="credits.html">เครดิตรูปภาพ</a>
+  <p class="hint">รายการและการติ๊กเก็บอยู่ในเบราว์เซอร์ของเครื่องนี้เท่านั้น เมื่อเพิ่มสินค้า ชื่อสินค้าจะถูกส่งไปแปลและค้นรูปที่ MyMemory, Openverse และ Wikimedia ส่วนรูปที่ถ่ายจะถูกส่งไปอ่านชื่อที่เซิร์ฟเวอร์ของเว็บนี้บน Vercel โดยไม่บันทึกรูปไว้</p>
+</dialog>
+
+<dialog id="titleDlg" aria-labelledby="tTitle">
+  <form id="tForm">
+    <div class="dhead"><h2 id="tTitle">ชื่อโปรเจกต์</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <label>ชื่อ<input id="tName" required maxlength="60" autocomplete="off" enterkeyhint="done"></label>
+    <button class="primary">บันทึก</button>
+  </form>
+</dialog>
+
+<dialog id="cats" aria-labelledby="cTitle">
+  <div class="dhead"><h2 id="cTitle">จัดการหมวดหมู่</h2><button type="button" class="icon" data-close aria-label="ปิด"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="hint">แตะชื่อเพื่อแก้ไข ลูกศรใช้เลื่อนลำดับหมวด</p>
+  <div id="cList"></div>
+  <div id="cMsg" role="status" hidden></div>
+  <form id="cForm" class="srow"><input id="cNew" aria-label="ชื่อหมวดใหม่" placeholder="ชื่อหมวดใหม่" maxlength="40" autocomplete="off" enterkeyhint="done"><button id="cAdd">เพิ่มหมวด</button></form>
+</dialog>
+
+<script src="names.js"></script>
+<script src="data.js"></script>
+<script src="images.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

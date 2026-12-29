@@ -1,0 +1,296 @@
+# ชื่อไทย | คำอังกฤษที่อธิบายหน้าตา (คั่นหลายแบบด้วย ;) | หน่วย | คำอื่นที่อาจอยู่บนฉลาก (คั่นด้วย ,)
+[meat]
+หมู|raw pork meat;sliced raw pork|กก.|เนื้อหมู
+หมูสามชั้น|raw pork belly with layers of fat|กก.|สามชั้น
+หมูสับ|raw ground pork;minced pork|กก.|หมูบด
+หมูสันนอก|raw pork loin|กก.|สันนอก
+หมูสันใน|raw pork tenderloin|กก.|สันใน
+สันคอหมู|raw pork collar slices;pork neck steak|กก.|คอหมู
+ซี่โครงหมู|raw pork ribs|กก.|ซี่โครง
+ขาหมู|raw pork leg;pork knuckle|กก.|
+ตับหมู|raw pork liver|กก.|ตับ
+ไส้หมู|raw pork intestines|กก.|
+กระดูกหมู|raw pork bones|กก.|กระดูกอ่อน
+เนื้อวัว|raw beef meat;raw beef steak|กก.|เนื้อโค,สเต็กเนื้อ
+เนื้อวัวสไลซ์|thinly sliced raw beef|แพ็ก|เนื้อสไลซ์
+อกไก่|raw chicken breast;raw chicken breast fillets|กก.|เนื้ออกไก่
+ปีกไก่|raw chicken wings|กก.|ปีกกลางไก่,ปีกบนไก่
+น่องไก่|raw chicken drumsticks|กก.|
+สะโพกไก่|raw chicken thighs|กก.|
+ไก่ทั้งตัว|whole raw chicken|ตัว|
+ตีนไก่|raw chicken feet|กก.|เท้าไก่
+กระดูกโครงไก่|raw chicken carcass bones|กก.|โครงไก่
+ไก่สับ|raw ground chicken|กก.|ไก่บด
+เป็ด|whole raw duck|ตัว|
+ปลา|fresh whole fish at a market|กก.|
+ปลานิล|fresh tilapia fish|ตัว|
+ปลาทู|short mackerel fish in bamboo basket|เข่ง|
+ปลาแซลมอน|raw salmon fillet|แพ็ก|แซลมอน
+ปลาดุก|raw catfish|ตัว|
+ปลากะพง|fresh sea bass fish|ตัว|กะพง
+กุ้ง|raw shrimp;fresh prawns|กก.|กุ้งขาว
+กุ้งแม่น้ำ|giant river prawn with long blue claws|กก.|
+ปลาหมึก|raw squid|กก.|หมึก,หมึกกล้วย
+ปู|raw crab|กก.|ปูม้า,ปูทะเล
+หอยแมลงภู่|fresh green mussels|กก.|
+หอยแครง|blood cockles shellfish|กก.|
+หอยนางรม|raw oysters|กก.|
+หอยลาย|raw clams|กก.|
+ไข่ไก่|chicken eggs;a carton of eggs|แผง|ไข่
+ไข่เป็ด|duck eggs|แผง|
+ไข่เค็ม|salted duck eggs|แพ็ก|
+ไข่นกกระทา|quail eggs|แพ็ก|
+[veg]
+หอมแดง|shallots;small red shallots|ถุง|
+กระเทียม|garlic bulbs;garlic cloves|ถุง|
+หอมใหญ่|onions;yellow onions|ถุง|หัวหอม,หอมหัวใหญ่
+ต้นหอม|green onions;scallions|กำ|
+ผักชี|fresh cilantro;coriander leaves|กำ|
+ผักชีฝรั่ง|culantro sawtooth coriander|กำ|
+กะหล่ำปลี|green cabbage head|หัว|
+กะหล่ำปลีม่วง|purple red cabbage|หัว|
+กะหล่ำดอก|cauliflower|หัว|ดอกกะหล่ำ
+บรอกโคลี|broccoli|หัว|บร็อคโคลี่
+ผักกาดขาว|napa cabbage;chinese cabbage|หัว|ผักกาด
+ผักกาดหอม|green lettuce leaves|หัว|
+ผักสลัด|mixed salad leaves|ถุง|สลัด
+กวางตุ้ง|bok choy;choy sum greens|กำ|
+คะน้า|chinese kale gai lan|กำ|
+ผักบุ้ง|water spinach morning glory vegetable|กำ|
+ผักโขม|spinach leaves|กำ|
+ขึ้นฉ่าย|chinese celery|กำ|คื่นช่าย
+กะเพรา|holy basil leaves|กำ|กระเพรา,ใบกะเพรา
+โหระพา|thai basil with purple stems|กำ|
+แมงลัก|lemon basil leaves|กำ|
+สะระแหน่|fresh mint leaves|กำ|
+ใบมะกรูด|kaffir lime leaves|ถุง|
+มะกรูด|kaffir lime bumpy green fruit|ลูก|
+ตะไคร้|lemongrass stalks|กำ|
+ข่า|galangal root|ถุง|
+ขิง|ginger root|ถุง|
+ขมิ้น|turmeric root|ถุง|
+กระชาย|fingerroot chinese ginger|ถุง|
+เครื่องต้มยำ|tom yum herbs, lemongrass galangal and kaffir lime leaves together|ชุด|ชุดต้มยำ
+พริกขี้หนู|small red and green bird's eye chilies|ถุง|
+พริกชี้ฟ้า|long red chili peppers|ถุง|พริกแดง
+พริกหวาน|bell peppers|ลูก|พริกหยวก
+พริกไทยอ่อน|green peppercorns on the stem|ถุง|
+มะนาว|limes|ลูก|
+มะเขือเทศ|tomatoes|กก.|
+มะเขือเทศราชินี|cherry tomatoes;grape tomatoes|แพ็ก|
+มะเขือเปราะ|round green thai eggplants|ถุง|
+มะเขือยาว|long purple eggplant|ลูก|มะเขือม่วง
+มะเขือพวง|pea eggplants, clusters of tiny green berries|ถุง|
+แตงกวา|cucumbers|กก.|
+ฟักทอง|pumpkin;kabocha squash|ลูก|
+ฟัก|winter melon wax gourd|ลูก|ฟักเขียว
+บวบ|luffa ridge gourd|ลูก|
+มะระ|bitter melon|ลูก|
+แคร์รอต|carrots|กก.|แครอท
+หัวไชเท้า|white daikon radish|หัว|ไชเท้า
+มันฝรั่ง|potatoes|กก.|
+มันเทศ|sweet potatoes|กก.|มันหวาน
+เผือก|taro root|หัว|
+ข้าวโพด|corn on the cob|ฝัก|
+ข้าวโพดอ่อน|baby corn|แพ็ก|
+ถั่วฝักยาว|yardlong beans|กำ|
+ถั่วแขก|green beans|ถุง|
+ถั่วลันเตา|snow peas|ถุง|
+ถั่วงอก|bean sprouts|ถุง|
+ถั่วพู|winged beans|ถุง|
+หน่อไม้|bamboo shoots|ถุง|
+หน่อไม้ฝรั่ง|asparagus|กำ|
+เห็ดหอม|shiitake mushrooms|แพ็ก|
+เห็ดฟาง|straw mushrooms|แพ็ก|
+เห็ดเข็มทอง|enoki mushrooms|แพ็ก|เข็มทอง
+เห็ดนางฟ้า|oyster mushrooms|แพ็ก|
+เห็ดออรินจิ|king oyster mushrooms|แพ็ก|ออรินจิ
+เห็ดแชมปิญอง|white button mushrooms|แพ็ก|แชมปิญอง
+เห็ดหูหนู|wood ear black fungus|แพ็ก|หูหนู
+สาหร่าย|dried seaweed sheets;nori|แพ็ก|
+[chilled]
+ลูกชิ้น|thai meatballs;fish balls;boiled meatballs|แพ็ก|ลูกชิ้นหมู,ลูกชิ้นปลา,ลูกชิ้นเนื้อ
+ลูกชิ้นทอด|fried meatballs on skewers|ไม้|
+ไส้กรอก|sausages;frankfurters;hot dogs|แพ็ก|ไส้กรอกไก่,แฟรงค์
+ไส้กรอกอีสาน|thai isan fermented sausages|แพ็ก|
+กุนเชียง|chinese dried red sausage|แพ็ก|
+หมูยอ|vietnamese pork roll cha lua|แท่ง|
+แหนม|thai fermented pork nem in plastic|แพ็ก|
+เบคอน|raw bacon strips|แพ็ก|
+แฮม|sliced ham|แพ็ก|
+ปูอัด|crab sticks;surimi|แพ็ก|
+เต้าหู้ไข่|egg tofu;soft yellow tofu in a tube|หลอด|
+เต้าหู้ขาว|block of white tofu|ก้อน|เต้าหู้
+เต้าหู้ทอด|fried tofu cubes|แพ็ก|
+เฟรนช์ฟรายส์|french fries;frozen french fries|ถุง|เฟรนช์ฟราย
+นักเก็ตไก่|chicken nuggets|แพ็ก|นักเก็ต
+เกี๊ยวซ่า|gyoza dumplings|แพ็ก|
+ขนมจีบ|shumai dumplings|แพ็ก|
+ซาลาเปา|steamed white buns|แพ็ก|
+ปอเปี๊ยะ|spring rolls|แพ็ก|
+พิซซ่า|pizza;frozen pizza|กล่อง|
+ชีส|cheese;sliced cheese|แพ็ก|เนยแข็ง,มอสซาเรลล่า
+เนย|a stick of butter|ก้อน|เนยสด,เนยจืด
+มาการีน|a tub of margarine|กล่อง|
+วิปครีม|whipping cream carton|กล่อง|วิปปิ้งครีม
+โยเกิร์ต|yogurt cup|ถ้วย|yogurt,yoghurt
+นมสด|a bottle of milk;a carton of milk|ขวด|นม,นมจืด,นมพาสเจอร์ไรส์
+นมเปรี้ยว|drinking yogurt small bottles|แพ็ก|
+นมถั่วเหลือง|soy milk carton|กล่อง|น้ำเต้าหู้,soymilk,soy milk
+กิมจิ|kimchi|กล่อง|
+ไอศกรีม|ice cream|ถ้วย|ไอติม
+น้ำแข็ง|ice cubes;a bag of ice|ถุง|
+[pantry]
+กะทิ|coconut milk;a can or carton of coconut milk|กล่อง|หัวกะทิ,กะทิสำเร็จรูป,coconut milk
+น้ำมันพืช|a bottle of yellow cooking oil|ขวด|น้ำมันปาล์ม,น้ำมันถั่วเหลือง,น้ำมันรำข้าว,น้ำมันสำหรับทอด,cooking oil,vegetable oil
+น้ำมันมะกอก|a bottle of olive oil|ขวด|olive oil
+น้ำมันงา|a bottle of sesame oil|ขวด|sesame oil
+น้ำมันหมู|lard|ถุง|
+น้ำปลา|a bottle of fish sauce|ขวด|fish sauce
+ซีอิ๊วขาว|a bottle of light soy sauce|ขวด|ซีอิ้วขาว,soy sauce
+ซีอิ๊วดำ|a bottle of thick dark soy sauce|ขวด|ซีอิ้วดำ
+ซอสหอยนางรม|a bottle of oyster sauce|ขวด|น้ำมันหอย,oyster sauce
+ซอสปรุงรส|a bottle of seasoning sauce|ขวด|
+ซอสมะเขือเทศ|tomato ketchup;a bottle of ketchup|ขวด|ketchup,tomato sauce
+ซอสพริก|a bottle of red chili sauce;sriracha|ขวด|ศรีราชา,chili sauce
+น้ำจิ้มไก่|a bottle of sweet chili sauce with chili flakes|ขวด|
+น้ำจิ้มสุกี้|thai sukiyaki dipping sauce with sesame seeds|ขวด|สุกี้
+น้ำจิ้มซีฟู้ด|green spicy seafood dipping sauce|ขวด|
+น้ำซุป|a carton of soup stock;clear broth in a bowl|กล่อง|ซุปก้อน,ซุปไก่
+มายองเนส|mayonnaise|ขวด|mayonnaise
+มัสตาร์ด|mustard bottle|ขวด|
+น้ำสลัด|salad dressing bottle|ขวด|
+น้ำส้มสายชู|a bottle of clear vinegar|ขวด|vinegar
+น้ำตาลทราย|white granulated sugar|ถุง|น้ำตาล
+น้ำตาลทรายแดง|brown sugar|ถุง|
+น้ำตาลปี๊บ|palm sugar blocks|ถุง|น้ำตาลมะพร้าว,น้ำตาลโตนด
+เกลือ|salt;a pile of white salt|ถุง|เกลือป่น
+ผงชูรส|msg crystal seasoning packet|ถุง|
+ผงปรุงรส|seasoning powder packet|ถุง|รสดี,คนอร์
+พริกไทย|ground pepper;black peppercorns|ขวด|พริกไทยป่น,พริกไทยดำ
+พริกป่น|red chili flakes powder|ถุง|
+พริกแห้ง|dried red chilies|ถุง|
+พริกแกงเขียวหวาน|green curry paste|ถุง|แกงเขียวหวาน,green curry
+พริกแกงเผ็ด|red curry paste|ถุง|แกงเผ็ด,พริกแกง,red curry
+พริกแกงส้ม|orange sour curry paste|ถุง|แกงส้ม
+พริกแกงพะแนง|panang curry paste|ถุง|พะแนง
+น้ำพริกเผา|roasted chili paste in a jar|กระปุก|พริกเผา
+กะปิ|shrimp paste|กระปุก|shrimp paste
+น้ำมะขามเปียก|tamarind paste|ถุง|มะขามเปียก
+ปลาร้า|fermented fish sauce in a bottle|ขวด|น้ำปลาร้า
+กุ้งแห้ง|dried shrimp|ถุง|
+ปลากระป๋อง|canned mackerel;canned sardines|กระป๋อง|ปลาซาร์ดีน,ปลาแมคเคอเรล
+ทูน่ากระป๋อง|canned tuna|กระป๋อง|ทูน่า
+ข้าวโพดกระป๋อง|canned sweet corn|กระป๋อง|
+เกล็ดขนมปัง|bread crumbs;panko|ถุง|ขนมปังป่น,breadcrumbs,bread crumbs
+แป้งทอดกรอบ|a bag of tempura batter flour|ถุง|แป้งสำหรับทอด,แป้งโกกิ
+แป้งสาลี|white flour;wheat flour in a bowl|ถุง|แป้งอเนกประสงค์
+แป้งมัน|tapioca starch powder|ถุง|แป้งมันสำปะหลัง
+แป้งข้าวโพด|corn starch powder|ถุง|
+แป้งข้าวเจ้า|rice flour|ถุง|
+ผงฟู|baking powder can|กระป๋อง|
+ยีสต์|dry yeast|ซอง|
+ข้าวสาร|uncooked white rice grains;a bag of rice|ถุง|ข้าวหอมมะลิ,ข้าวขาว
+ข้าวเหนียว|glutinous sticky rice grains|ถุง|
+ข้าวกล้อง|uncooked brown rice|ถุง|
+วุ้นเส้น|glass noodles;dried mung bean vermicelli|ห่อ|
+เส้นหมี่|dried thin rice vermicelli|ห่อ|หมี่ขาว
+เส้นก๋วยเตี๋ยว|flat rice noodles|ห่อ|เส้นเล็ก,เส้นใหญ่,ก๋วยเตี๋ยว
+บะหมี่เหลือง|fresh yellow egg noodles|ห่อ|บะหมี่
+บะหมี่กึ่งสำเร็จรูป|instant noodle packet|ห่อ|มาม่า,ไวไว,ยำยำ
+สปาเกตตี|dried spaghetti pasta|ห่อ|สปาเก็ตตี้,พาสต้า
+มักกะโรนี|macaroni pasta|ห่อ|
+แผ่นเปาะเปี๊ยะ|spring roll wrappers|แพ็ก|
+ถั่วลิสง|peanuts|ถุง|
+ถั่วเขียว|mung beans|ถุง|
+ถั่วแดง|red kidney beans|ถุง|
+งา|sesame seeds|ถุง|งาขาว,งาดำ
+เม็ดมะม่วงหิมพานต์|cashew nuts|ถุง|
+น้ำผึ้ง|honey in a jar|ขวด|
+แยม|fruit jam in a jar|กระปุก|
+เนยถั่ว|peanut butter jar|กระปุก|
+นมข้นหวาน|a can of sweetened condensed milk|กระป๋อง|นมข้น
+นมข้นจืด|a can of evaporated milk|กระป๋อง|
+ช็อกโกแลต|chocolate bar|แท่ง|
+[other]
+#: fruit
+แอปเปิล|apples|ลูก|แอปเปิ้ล
+ส้ม|oranges;tangerines|กก.|ส้มเขียวหวาน
+กล้วย|bananas|หวี|กล้วยหอม,กล้วยน้ำว้า
+องุ่น|grapes|กก.|
+สตรอว์เบอร์รี|strawberries|กล่อง|สตรอเบอรี่
+แตงโม|watermelon|ลูก|
+เมลอน|melon cantaloupe|ลูก|แคนตาลูป
+สับปะรด|pineapple|ลูก|
+มะม่วง|mangoes|กก.|
+มะละกอ|papaya|ลูก|
+มะพร้าว|young coconut|ลูก|มะพร้าวอ่อน
+ทุเรียน|durian|ลูก|
+มังคุด|mangosteen|กก.|
+เงาะ|rambutan|กก.|
+ลำไย|longan|กก.|
+ลิ้นจี่|lychee|กก.|
+ฝรั่ง|guava|กก.|
+แก้วมังกร|dragon fruit|ลูก|
+ส้มโอ|pomelo|ลูก|
+ชมพู่|rose apple|กก.|
+กีวี|kiwi fruit|ลูก|
+อะโวคาโด|avocado|ลูก|
+เลมอน|yellow lemons|ลูก|
+ลูกแพร์|pears|ลูก|สาลี่
+เชอร์รี|cherries|กล่อง|
+บลูเบอร์รี|blueberries|กล่อง|
+#: snack
+ขนมปัง|loaf of sliced bread|แถว|ขนมปังแผ่น
+ครัวซองต์|croissants|ชิ้น|
+เค้ก|cake;birthday cake|ก้อน|
+คุกกี้|cookies|กล่อง|
+โดนัท|donuts|ชิ้น|
+มันฝรั่งทอด|a bag of potato chips|ถุง|เลย์,มันฝรั่งแผ่น,potato chips
+ข้าวเกรียบ|prawn crackers|ถุง|ข้าวเกรียบกุ้ง
+ป๊อปคอร์น|popcorn|ถุง|
+ลูกอม|candies|ถุง|
+วุ้น|jelly dessert cups|ถ้วย|เยลลี่
+#: drink
+น้ำเปล่า|bottles of drinking water|แพ็ก|น้ำดื่ม,drinking water
+น้ำแร่|mineral water bottle|ขวด|mineral water
+น้ำอัดลม|soda bottle;cola|ขวด|โค้ก,เป๊ปซี่,สไปรท์,แฟนต้า
+โซดา|clear soda water glass bottles|แพ็ก|โซดาน้ำ
+น้ำผลไม้|fruit juice carton;orange juice|กล่อง|น้ำส้ม
+น้ำแดง|red syrup drink bottle|ขวด|เฮลซ์บลูบอย
+เบียร์|beer bottles;beer cans|แพ็ก|
+ไวน์|wine bottle|ขวด|
+เหล้า|whisky bottle|ขวด|วิสกี้
+กาแฟ|coffee beans;instant coffee jar|กระปุก|กาแฟสำเร็จรูป,เนสกาแฟ
+ชา|tea bags;tea leaves|กล่อง|ชาเขียว
+โกโก้|cocoa powder|กระปุก|
+#: home
+กระดาษทิชชู|toilet paper rolls;tissue box|แพ็ก|ทิชชู่,กระดาษชำระ
+กระดาษอเนกประสงค์|kitchen paper towel roll|ม้วน|
+ถุงขยะ|black garbage bags roll|แพ็ก|
+ถุงพลาสติก|clear plastic bags|แพ็ก|ถุงซิปล็อก
+ฟอยล์|aluminum foil roll|ม้วน|อะลูมิเนียมฟอยล์
+พลาสติกห่ออาหาร|plastic cling wrap roll|ม้วน|
+จานกระดาษ|paper plates|แพ็ก|
+แก้วพลาสติก|plastic cups|แพ็ก|
+ช้อนส้อมพลาสติก|plastic forks and spoons|แพ็ก|
+ตะเกียบ|chopsticks|แพ็ก|
+ไม้เสียบ|bamboo skewers|แพ็ก|ไม้เสียบลูกชิ้น
+ถ่าน|charcoal|ถุง|ถ่านหุงต้ม
+แก๊สกระป๋อง|portable butane gas canister|กระป๋อง|
+ไฟแช็ก|cigarette lighter|อัน|
+เทียน|candles|แพ็ก|
+ถ่านไฟฉาย|AA batteries|แพ็ก|
+น้ำยาล้างจาน|dish soap bottle|ขวด|ซันไลต์
+ฟองน้ำ|kitchen sponge|แพ็ก|
+ผงซักฟอก|laundry detergent powder|ถุง|detergent
+น้ำยาปรับผ้านุ่ม|fabric softener|ถุง|ปรับผ้านุ่ม
+สบู่|soap bar|ก้อน|
+แชมพู|shampoo bottle|ขวด|shampoo
+ยาสีฟัน|toothpaste tube|หลอด|
+แปรงสีฟัน|toothbrush|อัน|
+#: party
+ลูกโป่ง|balloons|แพ็ก|
+พลุ|party poppers;fireworks|แพ็ก|พลุกระดาษ
+ดอกไม้|bouquet of flowers|ช่อ|
+ของขวัญ|wrapped gift box|กล่อง|กระดาษห่อของขวัญ

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "regions": ["sin1"],
+  "functions": {
+    "api/recognize.js": {
+      "maxDuration": 60,
+      "includeFiles": "{models/**,node_modules/onnxruntime-node/bin/napi-v6/linux/x64/**}"
+    }
+  }
+}

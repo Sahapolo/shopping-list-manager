@@ -1,0 +1,10 @@
+work
+.claude
+*.md
+!shopping-list.md
+.env*
+.vercel
+.gitignore
+.vercelignore
+node_modules
+models
