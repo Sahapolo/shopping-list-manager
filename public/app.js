@@ -58,7 +58,7 @@ function row(i, no) {
   const n = esc(i.name), unit = esc(i.unit);
   const price = hasPrice(i) ? `<span class="pr">${baht(satang(i))} บาท${i.qty === 1 ? '' : ` <small>(${num(i.price)} × ${num(i.qty)})</small>`}</span>` : '';
   return `<li class="${i.done ? 'done' : ''}" data-id="${esc(i.id)}">
-    <button class="tick" data-act="tick" role="checkbox" aria-checked="${i.done}" aria-label="${no}. ${n}${hasPrice(i) ? ` ${baht(satang(i))} บาท` : ''}"><span class="box">${svg(I.check)}</span>${thumbHTML(i)}<span class="nm"><i>${no}.</i><u>${n}</u>${price}${i.done && i.by ? `<span class="who">${esc(i.by)} ซื้อแล้ว</span>` : ''}</span></button>
+    <button class="tick" data-act="tick" role="checkbox" aria-checked="${i.done}" aria-label="${no ? `${no}. ` : ''}${n}${hasPrice(i) ? ` ${baht(satang(i))} บาท` : ''}"><span class="box">${svg(I.check)}</span>${thumbHTML(i)}<span class="nm">${no ? `<i>${no}.</i>` : ''}<u>${n}</u>${price}${i.done && i.by ? `<span class="who">${esc(i.by)} ซื้อแล้ว</span>` : ''}</span></button>
     <div class="qty"><button data-act="dec" aria-label="ลดจำนวน ${n}"${i.qty <= 1 ? ' disabled' : ''}>${svg(I.minus)}</button><b>${i.qty} ${unit}</b><button data-act="inc" aria-label="เพิ่มจำนวน ${n}">${svg(I.plus)}</button></div>
     <button class="icon edit" data-act="edit" aria-label="แก้ไข ${n}">${svg(I.edit)}</button></li>`;
 }
@@ -71,7 +71,7 @@ function render() {
   $('sAll').innerHTML = `รวม <b>${baht(t.all)}</b> บาท`;
   $('title').textContent = document.title = meta.title;
   $('doneN').textContent = done.length;
-  $('totalN').textContent = items.length && !left.length ? `จาก ${items.length} รายการ ครบแล้ว` : `จาก ${items.length} รายการ`;
+  $('totalN').textContent = items.length && !left.length ? `จาก ${items.length} รายการ ครบแล้ว` : `จาก ${items.length} รายการ${done.length ? ` · เหลือ ${left.length}` : ''}`;
   $('fill').style.transform = `scaleX(${items.length ? done.length / items.length : 0})`;
   const sec = (t, a) => a.length ? `<section><h2>${esc(t)}<span>${a.length}</span></h2><ul>${a.map(i => row(i, no.get(i.id))).join('')}</ul></section>` : '';
   $('list').innerHTML = CATEGORIES.map(c => sec(c.name, hit(left).filter(i => i.cat === c.id))).join('') + sec('ซื้อแล้ว', inOrder(hit(done)))
@@ -204,7 +204,7 @@ $('pq').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing) { e.preventD
 // ---------- เตือนสินค้าซ้ำ และราคารวมของรายการ ----------
 function drawDup() {
   const box = $('dup'), { same, near } = findSimilar($('fName').value, items, editing), no = numbers(items);
-  const text = i => `“${i.name}” ลำดับ ${no.get(i.id)} (${i.qty} ${i.unit}${i.done ? ' ซื้อแล้ว' : ''})`;
+  const text = i => `“${i.name}” ${i.done ? '' : `ลำดับ ${no.get(i.id)} `}(${i.qty} ${i.unit}${i.done ? `${i.by ? ` ${i.by}` : ''} ซื้อแล้ว` : ''})`;
   box.hidden = !same.length && !near.length;
   box.className = same.length ? 'same' : '';
   box.innerHTML = '';
@@ -346,7 +346,7 @@ $('form').onsubmit = e => {
   if (!commit()) { items = before; render(); return; }
   $('editor').close();
   if (!editing) show(i.id);
-  if (twin && !editing) toast(`เพิ่มแล้ว แต่ “${name}” ซ้ำกับลำดับ ${numbers(items).get(twin.id)}`, undoer(before));
+  if (twin && !editing) toast(`เพิ่มแล้ว แต่ “${name}” ซ้ำกับ${twin.done ? 'ของที่ซื้อแล้ว' : `ลำดับ ${numbers(items).get(twin.id)}`}`, undoer(before));
   if (i.pending) autoImage(i.id);
 };
 $('delBtn').onclick = () => {

@@ -44,9 +44,9 @@ function seedItems() {
   }));
 }
 
-// เรียงตามหมวด ใช้ทั้งหน้าเว็บและเลขลำดับ (ติ๊กแล้วเลขไม่เปลี่ยน)
+// เรียงตามหมวด เลขลำดับนับเฉพาะของที่ยังไม่ซื้อ ของที่ซื้อแล้วไม่มีเลข
 const inOrder = items => CATEGORIES.flatMap(c => items.filter(i => i.cat === c.id));
-const numbers = items => new Map(inOrder(items).map((i, n) => [i.id, n + 1]));
+const numbers = items => new Map(inOrder(items.filter(i => !i.done)).map((i, n) => [i.id, n + 1]));
 
 // ---------- เงิน: คิดเป็นสตางค์เพื่อไม่ให้ทศนิยมเพี้ยน ----------
 const hasPrice = i => Number.isFinite(i.price);
@@ -132,7 +132,7 @@ function toMarkdown(items, title = DEFAULT_TITLE) {
     const group = items.filter(i => i.cat === c.id);
     if (!group.length) continue;
     out.push(`## ${clean(c.name)}`, '');
-    for (const i of group) out.push(`- [${i.done ? 'x' : ' '}] ${no.get(i.id)}. ${clean(i.name)} — ${i.qty} ${clean(i.unit)}`.trimEnd()
+    for (const i of group) out.push(`- [${i.done ? 'x' : ' '}] ${i.done ? '' : `${no.get(i.id)}. `}${clean(i.name)} — ${i.qty} ${clean(i.unit)}`.trimEnd()
       + (hasPrice(i) ? ` — หน่วยละ ${num(i.price)} บาท รวม ${baht(satang(i))} บาท` : '') + (i.done && i.by ? ` — ซื้อโดย ${clean(i.by)}` : ''));
     out.push('');
   }

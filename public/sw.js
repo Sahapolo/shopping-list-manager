@@ -1,6 +1,6 @@
 // ทำให้เปิดเว็บได้ตอนไม่มีเน็ต — เปลี่ยนเลข SHELL เมื่อเปลี่ยนรูปใน img/
 importScripts('data.js');
-const SHELL = 'shell-v6', PICS = 'pics-v1';
+const SHELL = 'shell-v7', PICS = 'pics-v1';
 const FILES = ['./', 'style.css', 'names.js', 'data.js', 'images.js', 'sync-core.js', 'sync.js', 'app.js', 'manifest.webmanifest', 'icon.svg', 'credits.html',
   ...SEED.map(s => `img/${s[0]}.jpg`)];
 
